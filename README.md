@@ -10,6 +10,68 @@ Single-page school timetable builder. Pick a school day and tick the teachers an
 
 This is a public test copy with sample data — anyone can open and view it, but editing requires the admin PIN. Data here may be reset at any time, so please don't rely on it.
 
+## Screenshots & preview
+
+A quick tour of the app, captured on the [test environment](https://jadualblok-test.hazizan22.workers.dev/) with sample data.
+
+### The timetable
+
+Pick a school day, tick who is available, and press **Generate**. The timetable fills with balanced workloads in one click.
+
+![Generating a timetable](docs/screenshots/generate.gif)
+
+![Overview of the timetable and teacher list](docs/screenshots/overview.png)
+
+### Adjust by hand
+
+Tap any cell to change the teacher, swap two teachers, or merge and split the two slots either side of recess.
+
+![Swapping a teacher between cells](docs/screenshots/swap-teacher.gif)
+
+![Cell menu with the teacher picker](docs/screenshots/cell-picker.png)
+
+### Combine classes into one row
+
+Tap a class name to combine it with the row above or below, or split it again. Combined classes share their teachers.
+
+![Combining two class rows](docs/screenshots/combine-classes.gif)
+
+![Class combine menu](docs/screenshots/class-menu.png)
+
+### Block out an event
+
+Use a cell's **Add event** tab to block a slot for every class, such as assembly. Teachers in that slot are taken out, and you can undo it.
+
+![Adding an event to a slot](docs/screenshots/add-event.gif)
+
+![Add event dialog](docs/screenshots/add-event.png)
+
+### Change availability
+
+Untick a teacher for the day. The timetable is marked out of date until you press **Regenerate**.
+
+![Changing teacher availability](docs/screenshots/availability.gif)
+
+### Live sync across devices
+
+Every change shows on every open device within a second. The left panel is one device, the right panel is another.
+
+![Two devices kept in sync](docs/screenshots/live-sync.gif)
+
+### Share and workload
+
+**Download PNG** saves the timetable as an image. The workload panel shows each teacher's total minutes.
+
+![Exported PNG of the timetable](docs/screenshots/export-png.png)
+
+![Workload per teacher](docs/screenshots/workload.png)
+
+### On a phone
+
+The layout adapts to small screens. Visitors without the PIN see the read-only view.
+
+![Mobile view](docs/screenshots/mobile.png)
+
 ## System architecture
 
 The app runs as a single Cloudflare Worker in production, backed by D1 for the shared lists and a Durable Object for live timetable sync.
