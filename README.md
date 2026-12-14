@@ -10,6 +10,18 @@ Single-page school timetable builder. Pick a school day and tick the teachers an
 
 This is a public test copy with sample data — anyone can open and view it, but editing requires the admin PIN. Data here may be reset at any time, so please don't rely on it.
 
+## System architecture
+
+The app runs as a single Cloudflare Worker in production, backed by D1 for the shared lists and a Durable Object for live timetable sync.
+
+![Jadual Blok production system architecture](docs/architecture/system-architecture.png)
+
+- **Same-origin serving:** the Worker serves the built SPA from `dist/` and runs `worker/index.ts` first for `/api/*`; other routes fall back to the SPA.
+- **D1 holds the shared lists only** — teachers and classes. Reads are open; mutations require the `x-admin-pin` header checked against the Worker's `ADMIN_PIN` secret.
+- **The Durable Object is the live timetable store:** one `school` instance, SQLite-backed, holding versioned whole-day records. Browsers connect over `/api/live` WebSockets (hibernation-aware), receive a snapshot on connect, and every accepted change is broadcast to all connected devices. A successful list edit makes the Worker call `broadcastLists()` so every device refetches the lists.
+- **Browsers stay usable offline:** each device keeps a `localStorage` copy for fast starts and offline display, editing pauses while disconnected, and local-only days are pushed to the server on reconnect.
+- **Deployment:** a push to `main` runs GitHub Actions (type-check, tests, Vite build) and deploys the Worker with Wrangler.
+
 ## Run
 
 ```bash
