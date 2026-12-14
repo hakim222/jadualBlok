@@ -1,28 +1,63 @@
 {
-    "name": "jadualblok",
-    "main": "./worker/index.ts",
-    "compatibility_date": "2026-10-08",
-    "assets": {
-      "directory": "./dist/",
-      "not_found_handling": "single-page-application",
-      "run_worker_first": ["/api/*"]
-    },
-    "d1_databases": [
-      {
-        "binding": "DB",                       // available in code as env.DB
-        "database_name": "jadualblok",
-        "database_id": "ec51656e-000f-4bb3-b521-76802ffcafe7"
-      }
-    ],
-    // Live timetable sync: one SQLite-backed Durable Object (worker/schedule.ts).
-    "durable_objects": {
-      "bindings": [{ "name": "SCHEDULE", "class_name": "Schedule" }]
-    },
-    "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Schedule"] }],
-    "observability": {
-    "logs": {
-      "enabled": false,
-        "invocation_logs": true
-      }
-    }
-  }
+	"name": "jadualblok",
+	"main": "./worker/index.ts",
+	"compatibility_date": "2026-10-08",
+	"assets": {
+		"directory": "./dist/",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB", // available in code as env.DB
+			"database_name": "jadualblok",
+			"database_id": "ec51656e-000f-4bb3-b521-76802ffcafe7"
+		}
+	],
+	// Live timetable sync: one SQLite-backed Durable Object (worker/schedule.ts).
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "SCHEDULE",
+				"class_name": "Schedule"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"Schedule"
+			]
+		}
+	],
+	"observability": {
+		"logs": {
+			"enabled": false,
+			"invocation_logs": true
+		}
+	},
+	"env": {
+		"test": {
+			"name": "jadualblok-test",
+			"workers_dev": true,
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "jadualblok-test",
+					"database_id": "44cd717b-39bc-4a5e-9062-e0f8b36118b1"
+				}
+			],
+			"durable_objects": {
+				"bindings": [
+					{
+						"name": "SCHEDULE",
+						"class_name": "Schedule"
+					}
+				]
+			}
+		}
+	}
+}

@@ -4,6 +4,12 @@ Single-page school timetable builder. Pick a school day and tick the teachers an
 
 **Stack:** Svelte 5 + Vite + TypeScript, run with Bun. Teachers and classes are stored in Cloudflare D1 behind a small Cloudflare Worker (`worker/index.ts`), which also serves the built app. Each day's availability and timetable live in a Durable Object (`worker/schedule.ts`, SQLite storage) and are shared live with every open copy of the app over a WebSocket; the browser keeps a copy in `localStorage` for a fast start.
 
+## Try it online
+
+**Test environment:** [jadualblok-test.hazizan22.workers.dev](https://jadualblok-test.hazizan22.workers.dev/)
+
+This is a public test copy with sample data — anyone can open and view it, but editing requires the admin PIN. Data here may be reset at any time, so please don't rely on it.
+
 ## Run
 
 ```bash
